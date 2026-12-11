@@ -71,9 +71,7 @@ class WorkflowError(RuntimeError):
 
 
 class WorkflowRegistry:
-    def __init__(
-        self, definitions: tuple[WorkflowDefinition, ...] | None = None
-    ) -> None:
+    def __init__(self, definitions: tuple[WorkflowDefinition, ...] | None = None) -> None:
         selected = definitions if definitions is not None else DEFAULT_WORKFLOWS
         self._definitions = {definition.id: definition for definition in selected}
         if len(self._definitions) != len(selected):
@@ -93,21 +91,12 @@ class WorkflowRegistry:
         if not self._definitions:
             raise WorkflowError("Workflow registry must not be empty")
         for definition in self._definitions.values():
-            if (
-                not definition.stages
-                or definition.stages[0] is not WorkflowStage.INPUT
-            ):
-                raise WorkflowError(
-                    f"Workflow {definition.id} must start with INPUT"
-                )
+            if not definition.stages or definition.stages[0] is not WorkflowStage.INPUT:
+                raise WorkflowError(f"Workflow {definition.id} must start with INPUT")
             if WorkflowStage.QUALITY not in definition.stages:
-                raise WorkflowError(
-                    f"Workflow {definition.id} requires a QUALITY gate"
-                )
+                raise WorkflowError(f"Workflow {definition.id} requires a QUALITY gate")
             if len(set(definition.stages)) != len(definition.stages):
-                raise WorkflowError(
-                    f"Workflow {definition.id} contains duplicate stages"
-                )
+                raise WorkflowError(f"Workflow {definition.id} contains duplicate stages")
 
 
 class WorkflowEngine:
@@ -126,9 +115,7 @@ class WorkflowEngine:
             context.stage = stage
             context = executor(stage, context)
             if not isinstance(context, WorkflowContext):
-                raise WorkflowError(
-                    f"Executor returned invalid context at stage {stage}"
-                )
+                raise WorkflowError(f"Executor returned invalid context at stage {stage}")
         context.record_evidence("workflow.completed", definition.id)
         return context
 
@@ -151,9 +138,7 @@ def _definition(
         WorkflowStage.MONITOR,
         WorkflowStage.OPTIMIZE,
     )
-    return WorkflowDefinition(
-        factory.value, name, stages, capabilities, outputs, description
-    )
+    return WorkflowDefinition(factory.value, name, stages, capabilities, outputs, description)
 
 
 DEFAULT_WORKFLOWS = (
@@ -312,73 +297,192 @@ DEFAULT_WORKFLOWS = (
 
 GAME_SUBSYSTEMS: Mapping[str, tuple[str, ...]] = {
     "concept": (
-        "genre", "target", "platforms", "usp", "core-loop", "modes",
-        "monetization", "technical-requirements",
+        "genre",
+        "target",
+        "platforms",
+        "usp",
+        "core-loop",
+        "modes",
+        "monetization",
+        "technical-requirements",
     ),
     "world": (
-        "continents", "regions", "biomes", "cities", "dungeons", "buildings",
-        "climate", "day-night", "weather", "portals",
+        "continents",
+        "regions",
+        "biomes",
+        "cities",
+        "dungeons",
+        "buildings",
+        "climate",
+        "day-night",
+        "weather",
+        "portals",
     ),
     "lore": (
-        "origin", "peoples", "factions", "wars", "timeline", "secrets",
-        "canon", "artifacts",
+        "origin",
+        "peoples",
+        "factions",
+        "wars",
+        "timeline",
+        "secrets",
+        "canon",
+        "artifacts",
     ),
     "character": (
-        "player", "npc", "classes", "attributes", "skills", "progression",
+        "player",
+        "npc",
+        "classes",
+        "attributes",
+        "skills",
+        "progression",
         "relationships",
     ),
     "creature": (
-        "anatomy", "abilities", "weaknesses", "attacks", "movement", "loot",
-        "variants", "boss-mechanics",
+        "anatomy",
+        "abilities",
+        "weaknesses",
+        "attacks",
+        "movement",
+        "loot",
+        "variants",
+        "boss-mechanics",
     ),
     "combat": (
-        "melee", "ranged", "magic", "combos", "dodge", "parry", "status",
-        "boss-phases", "pvp-balance",
+        "melee",
+        "ranged",
+        "magic",
+        "combos",
+        "dodge",
+        "parry",
+        "status",
+        "boss-phases",
+        "pvp-balance",
     ),
     "quest": (
-        "main", "side", "faction", "events", "puzzles", "boss", "hidden",
+        "main",
+        "side",
+        "faction",
+        "events",
+        "puzzles",
+        "boss",
+        "hidden",
         "dynamic",
     ),
     "level": (
-        "terrain", "rooms", "paths", "encounters", "loot", "checkpoints",
-        "puzzles", "secrets", "scaling",
+        "terrain",
+        "rooms",
+        "paths",
+        "encounters",
+        "loot",
+        "checkpoints",
+        "puzzles",
+        "secrets",
+        "scaling",
     ),
     "item": (
-        "weapons", "armor", "accessories", "consumables", "resources",
-        "relics", "artifacts", "skins", "crafting",
+        "weapons",
+        "armor",
+        "accessories",
+        "consumables",
+        "resources",
+        "relics",
+        "artifacts",
+        "skins",
+        "crafting",
     ),
     "weapon": (
-        "concept", "design", "3d", "animation", "vfx", "sound", "gameplay",
+        "concept",
+        "design",
+        "3d",
+        "animation",
+        "vfx",
+        "sound",
+        "gameplay",
     ),
     "animation": (
-        "idle", "walk", "run", "jump", "attack", "combo", "hit", "death",
-        "emotes", "interactions",
+        "idle",
+        "walk",
+        "run",
+        "jump",
+        "attack",
+        "combo",
+        "hit",
+        "death",
+        "emotes",
+        "interactions",
     ),
     "ai-npc": (
-        "identity", "memory", "personality", "goals", "knowledge", "behavior",
-        "routine", "relationships",
+        "identity",
+        "memory",
+        "personality",
+        "goals",
+        "knowledge",
+        "behavior",
+        "routine",
+        "relationships",
     ),
     "audio": (
-        "sfx", "voice", "ambient", "music", "dynamic-music", "spatial-audio",
+        "sfx",
+        "voice",
+        "ambient",
+        "music",
+        "dynamic-music",
+        "spatial-audio",
     ),
     "vfx": (
-        "fire", "water", "explosions", "magic", "energy", "portals", "weather",
-        "abilities", "boss-effects",
+        "fire",
+        "water",
+        "explosions",
+        "magic",
+        "energy",
+        "portals",
+        "weather",
+        "abilities",
+        "boss-effects",
     ),
     "economy": (
-        "loot", "resources", "crafting", "pricing", "demand", "inflation",
-        "progression", "rewards",
+        "loot",
+        "resources",
+        "crafting",
+        "pricing",
+        "demand",
+        "inflation",
+        "progression",
+        "rewards",
     ),
     "multiplayer": (
-        "matchmaking", "lobby", "party", "guilds", "pvp", "pve", "raids",
-        "leaderboards", "seasons", "server",
+        "matchmaking",
+        "lobby",
+        "party",
+        "guilds",
+        "pvp",
+        "pve",
+        "raids",
+        "leaderboards",
+        "seasons",
+        "server",
     ),
     "testing": (
-        "bugs", "exploits", "levels", "combat", "quests", "economy",
-        "performance", "network", "ui", "progression", "ai-playtests",
+        "bugs",
+        "exploits",
+        "levels",
+        "combat",
+        "quests",
+        "economy",
+        "performance",
+        "network",
+        "ui",
+        "progression",
+        "ai-playtests",
     ),
     "liveops": (
-        "telemetry", "retention", "funnel", "balance", "bugs", "seasons",
-        "events", "content",
+        "telemetry",
+        "retention",
+        "funnel",
+        "balance",
+        "bugs",
+        "seasons",
+        "events",
+        "content",
     ),
 }
