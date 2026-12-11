@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/A-TownChain-Okosystems/genesis-franchise-factory/blob/main/schemas/engine-integration/v1/production-request.schema.json",
+  "title": "GFF Production Request v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "requestId",
+    "idempotencyKey",
+    "correlationId",
+    "specification",
+    "workflow",
+    "execution",
+    "requestedEffects"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "correlationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "specification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "specId",
+        "specVersion",
+        "contentDigest"
+      ],
+      "properties": {
+        "specId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "specVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "contentDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflowId",
+        "workflowVersion",
+        "configurationDigest"
+      ],
+      "properties": {
+        "workflowId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "workflowVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "configurationDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "targetCapability",
+        "requiredEngineApiVersion",
+        "seed",
+        "planningMode"
+      ],
+      "properties": {
+        "targetCapability": {
+          "enum": [
+            "genesis.runtime.execute",
+            "genesis.build.create"
+          ]
+        },
+        "requiredEngineApiVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        },
+        "planningMode": {
+          "enum": [
+            "deterministic",
+            "best-effort"
+          ]
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400
+        }
+      }
+    },
+    "inputArtifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "production-artifact.schema.json"
+      },
+      "maxItems": 10000
+    },
+    "requestedEffects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "filesystem.write",
+          "network.access",
+          "process.execute",
+          "publish.release",
+          "chain.submit",
+          "external.payment"
+        ]
+      }
+    },
+    "authorizationRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "caller": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 256
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "requestedEffects": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "requestedEffects"
+        ]
+      },
+      "then": {
+        "required": [
+          "authorizationRef"
+        ]
+      }
+    }
+  ]
+}
