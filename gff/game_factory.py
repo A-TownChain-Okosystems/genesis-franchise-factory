@@ -19,47 +19,57 @@ GAME_FACTORY_GRAPH: tuple[GameFactoryNode, ...] = (
     GameFactoryNode("world", ArtifactKind.WORLD_BIBLE, (ArtifactKind.GAME_BIBLE,)),
     GameFactoryNode("lore", ArtifactKind.LORE, (ArtifactKind.WORLD_BIBLE,)),
     GameFactoryNode(
-        "character", ArtifactKind.CHARACTER,
+        "character",
+        ArtifactKind.CHARACTER,
         (ArtifactKind.GAME_BIBLE, ArtifactKind.LORE),
     ),
     GameFactoryNode(
-        "creature", ArtifactKind.CREATURE,
+        "creature",
+        ArtifactKind.CREATURE,
         (ArtifactKind.WORLD_BIBLE, ArtifactKind.LORE),
     ),
     GameFactoryNode(
-        "combat", ArtifactKind.COMBAT,
+        "combat",
+        ArtifactKind.COMBAT,
         (ArtifactKind.GAME_BIBLE, ArtifactKind.CHARACTER, ArtifactKind.CREATURE),
     ),
     GameFactoryNode(
-        "quest", ArtifactKind.QUEST,
+        "quest",
+        ArtifactKind.QUEST,
         (ArtifactKind.WORLD_BIBLE, ArtifactKind.LORE, ArtifactKind.CHARACTER),
     ),
     GameFactoryNode(
-        "level", ArtifactKind.LEVEL,
+        "level",
+        ArtifactKind.LEVEL,
         (ArtifactKind.WORLD_BIBLE, ArtifactKind.QUEST, ArtifactKind.CREATURE),
     ),
     GameFactoryNode("item", ArtifactKind.ITEM, (ArtifactKind.GAME_BIBLE,)),
     GameFactoryNode(
-        "weapon", ArtifactKind.WEAPON,
+        "weapon",
+        ArtifactKind.WEAPON,
         (ArtifactKind.CHARACTER, ArtifactKind.COMBAT),
     ),
     GameFactoryNode(
-        "animation", ArtifactKind.ANIMATION,
+        "animation",
+        ArtifactKind.ANIMATION,
         (ArtifactKind.CHARACTER, ArtifactKind.CREATURE, ArtifactKind.WEAPON),
     ),
     GameFactoryNode("audio", ArtifactKind.AUDIO, (ArtifactKind.GAME_BIBLE, ArtifactKind.WEAPON)),
     GameFactoryNode("vfx", ArtifactKind.VFX, (ArtifactKind.COMBAT, ArtifactKind.WEAPON)),
     GameFactoryNode(
-        "ai-npc", ArtifactKind.NPC_AI,
+        "ai-npc",
+        ArtifactKind.NPC_AI,
         (ArtifactKind.CHARACTER, ArtifactKind.LORE),
     ),
     GameFactoryNode("economy", ArtifactKind.ECONOMY, (ArtifactKind.GAME_BIBLE, ArtifactKind.ITEM)),
     GameFactoryNode(
-        "multiplayer", ArtifactKind.MULTIPLAYER,
+        "multiplayer",
+        ArtifactKind.MULTIPLAYER,
         (ArtifactKind.GAME_BIBLE, ArtifactKind.COMBAT, ArtifactKind.ECONOMY),
     ),
     GameFactoryNode(
-        "build", ArtifactKind.BUILD,
+        "build",
+        ArtifactKind.BUILD,
         (
             ArtifactKind.GAME_BIBLE, ArtifactKind.WORLD_BIBLE, ArtifactKind.CHARACTER,
             ArtifactKind.QUEST, ArtifactKind.LEVEL, ArtifactKind.ITEM, ArtifactKind.WEAPON,
@@ -68,11 +78,13 @@ GAME_FACTORY_GRAPH: tuple[GameFactoryNode, ...] = (
         ),
     ),
     GameFactoryNode(
-        "testing", ArtifactKind.QA_REPORT,
+        "testing",
+        ArtifactKind.QA_REPORT,
         (ArtifactKind.BUILD, ArtifactKind.COMBAT, ArtifactKind.ECONOMY),
     ),
     GameFactoryNode(
-        "liveops", ArtifactKind.LIVEOPS_PLAN,
+        "liveops",
+        ArtifactKind.LIVEOPS_PLAN,
         (ArtifactKind.QA_REPORT, ArtifactKind.MULTIPLAYER, ArtifactKind.ECONOMY),
     ),
 )
@@ -137,9 +149,7 @@ def dependency_refs(
     missing = [kind for kind in node.requires if kind not in by_kind]
     if missing:
         missing_kinds = ", ".join(str(kind) for kind in missing)
-        raise GameFactoryGraphError(
-            f"Missing dependencies for {node.id}: {missing_kinds}"
-        )
+        raise GameFactoryGraphError(f"Missing dependencies for {node.id}: {missing_kinds}")
 
     return tuple(by_kind[kind] for kind in node.requires)
 
