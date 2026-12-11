@@ -23,7 +23,9 @@ The Engine currently contains a divergent migration copy under `franchise_factor
 8. GFF does not own Engine lifecycle, ECS, simulation, rendering, physics, networking, platform, editor, or build internals.
 9. This ADR does not assert that Engine adapters, provider execution, ATC-VM/Chain integration, or production publishing already exist.
 
-## Contract surface to define before implementation
+## Contract specification baseline
+
+The proposed v1 contract is documented in [`docs/ENGINE-INTEGRATION-CONTRACT-V1.md`](ENGINE-INTEGRATION-CONTRACT-V1.md), with machine-readable Draft 2020-12 schemas under [`schemas/engine-integration/v1/`](../schemas/engine-integration/v1/). This is a reviewable schema/specification baseline, not an implemented API or runtime adapter. Schema validation fixtures and CI enforcement remain open acceptance work.
 
 The adapter contract must specify:
 
