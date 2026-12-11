@@ -22,10 +22,13 @@ gff/
                      Milestones, Health/KPI
   spec_loader.py     Deskriptor-Parser für .atc-Specs (KEIN ATCLang-
                      Compiler — der lebt in atclang, L0)
+  workflows.py       17 deklarative, provider-neutrale Factory-Workflows
+  artifacts.py       Typisierte Artifact-/Provenance-Verträge
+  game_factory.py    Abhängigkeitsgraph, Topologie und fail-closed Checks
 tools/
   validate_specs.py  CI-Spec-Gate: 23 Factories vollständig, AD-Mapping,
                      Copyright-Header, Plattform-Trennung
-tests/               33 pytest-Tests (alle Module + Gate)
+tests/               49 pytest-Tests (alle Module + Gates)
 ```
 
 ## Factories (23 + 2 Cores)
@@ -39,7 +42,7 @@ tests/               33 pytest-Tests (alle Module + Gate)
 ```bash
 pip install -e ".[dev]"
 python tools/validate_specs.py   # Spec-Gate
-pytest -q                        # 33 Tests
+pytest -q                        # 49 Tests
 ruff check gff tests tools
 ```
 
