@@ -59,19 +59,26 @@ ATC-VM / ATCLang / A-TownChain   ← Contract-/Settlement-Ziel der DAO-Modelle (
 - 12 Phasen (Enum-Reihenfolge verbindlich); erlaubte Übergänge: adjacent (+1) oder Direkt-Archivierung; Rückwärts sprünge verboten.
 - Ehrlichkeits-Notiz: Das GFF-v2-Wiki nennt „11 Phasen"; die kanonische Spec deklariert 12 — **die Spec gewinnt**.
 
-## 7. Grenzen (aktuell, ehrlich)
+## 7. Produktions-Orchestrierung (Workflows, Artifacts, Game Factory)
+
+- `gff/workflows.py` enthält deklarative Factory-Workflows. Ausführung erfolgt ausschließlich über injizierte Executor; die Workflow-Schicht ruft keinen AI-Provider selbst auf.
+- `gff/artifacts.py` definiert typisierte Artifact-Referenzen, Payloads, Dependencies und Provenance-Evidence.
+- `gff/game_factory.py` definiert den Game-Production-Abhängigkeitsgraphen und validiert fehlende Producer sowie Zyklen fail-closed.
+- Diese Python-Module sind Referenz-/Orchestrierungslogik. Sie sind kein ATCLang-Compiler, kein ATC-VM-Runtime-Modul und kein Nachweis einer On-Chain-Ausführung.
+
+## 8. Grenzen (aktuell, ehrlich)
 
 - Keine ATC-VM-/Chain-Bindung (Specs nutzen `Chain::timestamp()`; Implementierung nutzt injizierbare `now`-Parameter)
 - Kein GCL-Bus; Executor-Schnittstelle ist bewusst injizierbar statt hart verdrahtet
 - DAO-Modell ist Referenz-Implementierung, kein ausgelagerter Smart Contract
 
-## 8. Standards-Compliance
+## 9. Standards-Compliance
 
 - ATC-STD-201: repository.yaml, evidence.yaml, ARCHITECTURE.md ✓
 - SCR-0080: Evidence-Datei ehrlich (implementation: partial, tests: implemented, security: not_audited)
 - Plattform-Trennung: maschinell geprüft (Spec-Gate, CI-verbindlich)
 
-## 9. Roadmap
+## 10. Roadmap
 
 1. R2: Executor-Integration (Genesis-Engine-Asset-Pipeline als erster realer Executor)
 2. ATC-9900: ATCLang-Contract-Portierung (atc-contracts, nach ATC-VM-Gate)
