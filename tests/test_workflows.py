@@ -3,11 +3,11 @@ import pytest
 from gff.workflows import (
     DEFAULT_WORKFLOWS,
     FactoryId,
-    WorkflowContext,
     WorkflowEngine,
     WorkflowError,
     WorkflowRegistry,
     WorkflowStage,
+    WorkflowDefinition,
 )
 
 
@@ -27,7 +27,10 @@ def test_game_workflow_runs_through_quality_and_records_evidence():
     result = WorkflowEngine().run(FactoryId.GAME.value, {"name": "Example"}, executor)
     assert seen[0] is WorkflowStage.INPUT
     assert WorkflowStage.QUALITY in seen
-    assert result.evidence[-1] == {"kind": "workflow.completed", "value": FactoryId.GAME.value}
+    assert result.evidence[-1] == {
+        "kind": "workflow.completed",
+        "value": FactoryId.GAME.value,
+    }
 
 
 def test_workflow_executor_must_return_context():
@@ -36,18 +39,22 @@ def test_workflow_executor_must_return_context():
 
 
 def test_workflow_registry_rejects_missing_quality_gate():
-    from gff.workflows import WorkflowDefinition
-
     definition = WorkflowDefinition("broken", "Broken", (WorkflowStage.INPUT,), (), ())
     with pytest.raises(WorkflowError, match="QUALITY"):
         WorkflowRegistry((definition,))
 
 
 def test_workflow_registry_rejects_duplicate_stages():
-    from gff.workflows import WorkflowDefinition
-
     definition = WorkflowDefinition(
-        "broken", "Broken", (WorkflowStage.INPUT, WorkflowStage.QUALITY, WorkflowStage.QUALITY), (), ()
+        "broken",
+        "Broken",
+        (WorkflowStage.INPUT, WorkflowStage.QUALITY, WorkflowStage.QUALITY),
+        (),
     )
     with pytest.raises(WorkflowError, match="duplicate"):
         WorkflowRegistry((definition,))
+
+
+def test_empty_workflow_registry_is_rejected():
+    with pytest.raises(WorkflowError, match="must not be empty"):
+        WorkflowRegistry(())
