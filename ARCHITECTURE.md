@@ -17,18 +17,18 @@ Die Genesis Franchise Factory (GFF) ist die übergeordnete Plattform zur Erzeugu
 ## 2. Position im Ökosystem
 
 ```
-Genesis Chronicles (L6, Spiel)   ← nutzt Engine + GFF-Factories, wird NIE importiert
+Genesis Chronicles (L6, Spiel)   ← Consumer; wird NIE importiert
         │
-Genesis Engine (L6, Engine)      ← GCL v2.0
+GFF (L6, Factory-Plattform)      ← dieses Repo; kanonischer Domain-/Workflow-Owner
+        │                           konsumiert Engine-Funktionen nur über injizierte Adapter
+Genesis Engine (L6, Engine)      ← generische Runtime-/Asset-/Build-Provider
         │
-GFF (L6, Factory-Plattform)      ← dieses Repo; nutzt ATC-VM/ATCLang-Konzepte,
-        │                           importiert aber derzeit KEINE Engine-Artefakte
 ATC-VM / ATCLang / A-TownChain   ← Contract-/Settlement-Ziel der DAO-Modelle (geplant)
 ```
 
 **Trennungsregeln (CI-erzwungen):**
 1. GFF importiert niemals Genesis Chronicles (`tools/validate_specs.py` blockt `import *chronicles*` in allen `.atc`-Dateien).
-2. Genesis-Engine-Features werden generisch entwickelt und von GFF nur konsumiert (Engine-First-Modell).
+2. Genesis-Engine-Features werden generisch entwickelt und von GFF nur über injizierte Adapter konsumiert. GFF-Domainlogik bleibt ausschließlich in diesem Repository.
 
 ## 3. Modul-Map
 
@@ -63,6 +63,7 @@ ATC-VM / ATCLang / A-TownChain   ← Contract-/Settlement-Ziel der DAO-Modelle (
 
 - Keine ATC-VM-/Chain-Bindung (Specs nutzen `Chain::timestamp()`; Implementierung nutzt injizierbare `now`-Parameter)
 - Kein GCL-Bus; Executor-Schnittstelle ist bewusst injizierbar statt hart verdrahtet
+- Genesis Engine enthält derzeit noch eine divergierende Migrationskopie; deren Ablösung ist an ADR-001, G1–G5 gebunden
 - DAO-Modell ist Referenz-Implementierung, kein ausgelagerter Smart Contract
 
 ## 8. Standards-Compliance
