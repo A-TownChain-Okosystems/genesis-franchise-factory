@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from referencing import Registry, Resource
 
 
@@ -85,7 +85,7 @@ def test_request_with_side_effect_requires_authorization_ref(contract_schemas):
     request["requestedEffects"] = ["filesystem.write"]
     request_validator = validator("production-request.schema.json", contract_schemas)
 
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         request_validator.validate(request)
 
     request["authorizationRef"] = "authz://decision/123"
