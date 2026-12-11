@@ -107,9 +107,7 @@ def validate_game_factory_graph(
 ) -> None:
     produced = {node.produces for node in graph}
     if len(produced) != len(graph):
-        raise GameFactoryGraphError(
-            "Each Game Factory node must produce a unique artifact kind"
-        )
+        raise GameFactoryGraphError("Each Game Factory node must produce a unique artifact kind")
 
     node_ids = {node.id for node in graph}
     if len(node_ids) != len(graph):
