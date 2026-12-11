@@ -86,6 +86,17 @@ def test_request_with_side_effect_requires_authorization_ref(contract_schemas):
     request_validator.validate(request)
 
 
+def test_seed_enforces_unsigned_64_bit_boundary(contract_schemas):
+    request = valid_request()
+    request["execution"]["seed"] = 18446744073709551615
+    request_validator = validator("production-request.schema.json", contract_schemas)
+    request_validator.validate(request)
+
+    request["execution"]["seed"] = 18446744073709551616
+    with pytest.raises(ValidationError):
+        request_validator.validate(request)
+
+
 def test_request_rejects_malformed_idempotency_key(contract_schemas):
     request = valid_request()
     request["idempotencyKey"] = "short"
@@ -103,7 +114,7 @@ def test_request_rejects_unsupported_contract_version(contract_schemas):
 def test_request_rejects_unknown_engine_capability(contract_schemas):
     request = valid_request()
     request["execution"]["targetCapability"] = "genesis.internal.private_api"
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         validator("production-request.schema.json", contract_schemas).validate(request)
 
 
@@ -116,7 +127,7 @@ def test_artifact_requires_sha256_content_digest(contract_schemas):
         "contentDigest": "sha256:not-a-digest",
         "mediaType": "application/json",
     }
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         validator("production-artifact.schema.json", contract_schemas).validate(artifact)
 
 
