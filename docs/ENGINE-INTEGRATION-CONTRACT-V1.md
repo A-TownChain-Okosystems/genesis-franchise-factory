@@ -83,9 +83,9 @@ No component may label a run `deterministic-execution` based solely on a determi
 
 ## 9. Implementation gates
 
-1. Validate all four schemas in CI using a pinned JSON Schema Draft 2020-12 validator.
-2. Add positive and negative schema fixtures, including missing authorization reference for side effects, digest mismatch, unsupported contract version, malformed idempotency key, and unknown required execution capability.
-3. Add GFF-side canonicalization/fingerprint/idempotency tests before any adapter implementation.
+1. Validate all four schemas in CI using the Draft 2020-12 validator declared in the development extra.
+2. Maintain positive and negative schema tests, including missing authorization reference for side effects, digest mismatch, and unknown execution capability. Extend fixtures for unsupported contract versions and malformed idempotency keys.
+3. Add GFF-side canonicalization/fingerprint/idempotency behavior tests before any adapter implementation.
 4. Implement the Engine-owned adapter only after GFF contract review and Engine public capability inventory.
 5. Test import isolation separately; this contract does not solve the duplicate `gff` Python namespace.
 6. Run exact-SHA GFF and Engine adapter tests. Do not remove the embedded migration source until G0–G5 acceptance evidence is complete.
