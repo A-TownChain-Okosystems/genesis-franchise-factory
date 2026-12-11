@@ -1,5 +1,12 @@
-from gff.artifacts import ArtifactContractError, ArtifactEnvelope, ArtifactKind, ArtifactRef, validate_artifact
 import pytest
+
+from gff.artifacts import (
+    ArtifactContractError,
+    ArtifactEnvelope,
+    ArtifactKind,
+    ArtifactRef,
+    validate_artifact,
+)
 
 
 def test_artifact_contract_accepts_valid_envelope():
@@ -16,6 +23,8 @@ def test_artifact_contract_rejects_missing_producer():
 
 
 def test_artifact_evidence_is_recorded():
-    artifact = ArtifactEnvelope(ref=ArtifactRef("game-1", ArtifactKind.GAME_BIBLE, producer="concept"))
+    artifact = ArtifactEnvelope(
+        ref=ArtifactRef("game-1", ArtifactKind.GAME_BIBLE, producer="concept")
+    )
     artifact.add_evidence("schema.valid", True)
     assert artifact.evidence == [{"kind": "schema.valid", "value": True}]
