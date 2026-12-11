@@ -6,7 +6,6 @@ from gff.game_factory import (
     GameFactoryGraphError,
     dependency_refs,
     topological_order,
-    validate_game_factory_graph,
 )
 
 
@@ -23,7 +22,10 @@ def test_dependency_resolution_fails_closed():
         ArtifactRef("game", ArtifactKind.GAME_BIBLE, producer="concept"),
         ArtifactRef("items", ArtifactKind.ITEM, producer="item"),
     )
-    assert [ref.kind for ref in dependency_refs(node, refs)] == [ArtifactKind.GAME_BIBLE, ArtifactKind.ITEM]
+    assert [ref.kind for ref in dependency_refs(node, refs)] == [
+        ArtifactKind.GAME_BIBLE,
+        ArtifactKind.ITEM,
+    ]
 
 
 def test_dependency_resolution_rejects_missing_artifact():
