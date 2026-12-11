@@ -40,9 +40,7 @@ GAME_FACTORY_GRAPH: tuple[GameFactoryNode, ...] = (
         (ArtifactKind.WORLD_BIBLE, ArtifactKind.QUEST, ArtifactKind.CREATURE),
     ),
     GameFactoryNode("item", ArtifactKind.ITEM, (ArtifactKind.GAME_BIBLE,)),
-    GameFactoryNode(
-        "weapon", ArtifactKind.WEAPON, (ArtifactKind.CHARACTER, ArtifactKind.COMBAT)
-    ),
+    GameFactoryNode("weapon", ArtifactKind.WEAPON, (ArtifactKind.CHARACTER, ArtifactKind.COMBAT)),
     GameFactoryNode(
         "animation",
         ArtifactKind.ANIMATION,
@@ -97,9 +95,7 @@ def validate_game_factory_graph(
 ) -> None:
     produced = {node.produces for node in graph}
     if len(produced) != len(graph):
-        raise GameFactoryGraphError(
-            "Each Game Factory node must produce a unique artifact kind"
-        )
+        raise GameFactoryGraphError("Each Game Factory node must produce a unique artifact kind")
     ids = {node.id for node in graph}
     if len(ids) != len(graph):
         raise GameFactoryGraphError("Game Factory node ids must be unique")
@@ -141,9 +137,7 @@ def dependency_refs(
     missing = [kind for kind in node.requires if kind not in by_kind]
     if missing:
         missing_labels = ", ".join(str(kind) for kind in missing)
-        raise GameFactoryGraphError(
-            f"Missing dependencies for {node.id}: {missing_labels}"
-        )
+        raise GameFactoryGraphError(f"Missing dependencies for {node.id}: {missing_labels}")
     return tuple(by_kind[kind] for kind in node.requires)
 
 
