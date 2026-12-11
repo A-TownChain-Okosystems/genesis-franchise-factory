@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/A-TownChain-Okosystems/genesis-franchise-factory/blob/main/schemas/engine-integration/v1/production-result.schema.json",
+  "title": "GFF Production Result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "requestId",
+    "correlationId",
+    "status",
+    "resultDigest",
+    "artifacts",
+    "provenance"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "correlationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "partial"
+      ]
+    },
+    "resultDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "production-artifact.schema.json"
+      },
+      "maxItems": 10000
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gffVersion",
+        "engineApiVersion",
+        "specificationDigest",
+        "workflowDigest",
+        "seed",
+        "planDigest"
+      ],
+      "properties": {
+        "gffVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "engineApiVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "engineBuild": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "specificationDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "workflowDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "planDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "determinism": {
+          "enum": [
+            "deterministic-plan",
+            "deterministic-execution",
+            "non-deterministic-external-effects",
+            "not-claimed"
+          ]
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "maxItems": 1000
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "acceptedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "error": {
+      "$ref": "production-error.schema.json"
+    }
+  }
+}
