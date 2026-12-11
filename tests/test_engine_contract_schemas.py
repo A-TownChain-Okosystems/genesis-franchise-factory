@@ -164,4 +164,15 @@ def test_result_resolves_artifact_and_error_schemas(contract_schemas):
             "stage": "execute",
         },
     }
-    validator("production-result.schema.json", contract_schemas).validate(result)
+    result_validator = validator("production-result.schema.json", contract_schemas)
+    result_validator.validate(result)
+
+    result["status"] = "partial"
+    with pytest.raises(ValidationError):
+        result_validator.validate(result)
+
+    result["partial"] = {
+        "completedArtifactIds": ["artifact-1"],
+        "missingOutputs": ["runtime-package"],
+    }
+    result_validator.validate(result)
