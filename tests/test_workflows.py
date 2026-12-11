@@ -50,6 +50,7 @@ def test_workflow_registry_rejects_duplicate_stages():
         "Broken",
         (WorkflowStage.INPUT, WorkflowStage.QUALITY, WorkflowStage.QUALITY),
         (),
+        (),
     )
     with pytest.raises(WorkflowError, match="duplicate"):
         WorkflowRegistry((definition,))
