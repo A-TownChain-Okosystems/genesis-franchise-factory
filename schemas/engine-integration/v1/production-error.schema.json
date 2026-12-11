@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/A-TownChain-Okosystems/genesis-franchise-factory/blob/main/schemas/engine-integration/v1/production-error.schema.json",
+  "title": "GFF Production Error v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "code",
+    "message",
+    "retryable",
+    "stage"
+  ],
+  "properties": {
+    "code": {
+      "enum": [
+        "INVALID_REQUEST",
+        "UNSUPPORTED_CONTRACT_VERSION",
+        "UNSUPPORTED_ENGINE_API",
+        "SPECIFICATION_NOT_FOUND",
+        "SPECIFICATION_DIGEST_MISMATCH",
+        "WORKFLOW_NOT_FOUND",
+        "IDEMPOTENCY_CONFLICT",
+        "AUTHORIZATION_DENIED",
+        "CAPABILITY_UNAVAILABLE",
+        "EXECUTION_TIMEOUT",
+        "EXECUTION_CANCELLED",
+        "ARTIFACT_VALIDATION_FAILED",
+        "ENGINE_FAILURE",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "retryAfterSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400
+    }
+  }
+}
