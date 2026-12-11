@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 import pytest
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 from referencing import Registry, Resource
 
 
