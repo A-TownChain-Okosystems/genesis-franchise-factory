@@ -42,9 +42,7 @@ def test_workflow_execution_records_completion_evidence():
         seen.append(stage)
         return context
 
-    result = WorkflowEngine().run(
-        FactoryId.GAME.value, {"name": "Example"}, executor
-    )
+    result = WorkflowEngine().run(FactoryId.GAME.value, {"name": "Example"}, executor)
     assert seen[0] is WorkflowStage.INPUT
     assert WorkflowStage.QUALITY in seen
     assert result.evidence[-1] == {
@@ -88,9 +86,7 @@ def test_workflow_rejects_duplicate_ids():
 
 def test_workflow_rejects_invalid_executor_result():
     with pytest.raises(WorkflowError, match="invalid context"):
-        WorkflowEngine().run(
-            FactoryId.GAME.value, {}, lambda stage, context: None
-        )
+        WorkflowEngine().run(FactoryId.GAME.value, {}, lambda stage, context: None)
 
 
 def test_artifact_contract_accepts_valid_provenance():
@@ -139,9 +135,7 @@ def test_game_factory_graph_is_complete_and_acyclic():
 
 
 def test_game_factory_graph_rejects_missing_producer():
-    graph = (
-        GameFactoryNode("build", ArtifactKind.BUILD, (ArtifactKind.GAME_BIBLE,)),
-    )
+    graph = (GameFactoryNode("build", ArtifactKind.BUILD, (ArtifactKind.GAME_BIBLE,)),)
     with pytest.raises(GameFactoryGraphError, match="no producer"):
         validate_game_factory_graph(graph)
 
