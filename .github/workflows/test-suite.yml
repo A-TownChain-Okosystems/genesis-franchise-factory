@@ -18,5 +18,5 @@ jobs:
         run: python tools/validate_specs.py
       - name: Ruff (Lint)
         run: ruff check gff tests tools
-      - name: Pytest (33 Tests)
+      - name: Pytest (Regression Suite)
         run: pytest -q
