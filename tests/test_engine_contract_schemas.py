@@ -92,6 +92,20 @@ def test_request_with_side_effect_requires_authorization_ref(contract_schemas):
     request_validator.validate(request)
 
 
+def test_request_rejects_malformed_idempotency_key(contract_schemas):
+    request = valid_request()
+    request["idempotencyKey"] = "short"
+    with pytest.raises(ValidationError):
+        validator("production-request.schema.json", contract_schemas).validate(request)
+
+
+def test_request_rejects_unsupported_contract_version(contract_schemas):
+    request = valid_request()
+    request["contractVersion"] = "2.0.0"
+    with pytest.raises(ValidationError):
+        validator("production-request.schema.json", contract_schemas).validate(request)
+
+
 def test_request_rejects_unknown_engine_capability(contract_schemas):
     request = valid_request()
     request["execution"]["targetCapability"] = "genesis.internal.private_api"
@@ -119,7 +133,16 @@ def test_result_resolves_artifact_and_error_schemas(contract_schemas):
         "correlationId": "123e4567-e89b-12d3-a456-426614174001",
         "status": "failed",
         "resultDigest": "sha256:" + "c" * 64,
-        "artifacts": [],
+        "artifacts": [
+            {
+                "id": "artifact-1",
+                "kind": "game-bible",
+                "version": "1.0.0",
+                "producer": "gff",
+                "contentDigest": "sha256:" + "e" * 64,
+                "mediaType": "application/json",
+            }
+        ],
         "provenance": {
             "gffVersion": "0.1.0",
             "engineApiVersion": "1.0.0",
