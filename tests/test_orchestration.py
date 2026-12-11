@@ -19,7 +19,6 @@ from gff.workflows import (
     DEFAULT_WORKFLOWS,
     GAME_SUBSYSTEMS,
     FactoryId,
-    WorkflowContext,
     WorkflowEngine,
     WorkflowError,
     WorkflowRegistry,
