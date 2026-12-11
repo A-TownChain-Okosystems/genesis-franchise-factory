@@ -10,6 +10,13 @@ strikte Plattform — keinerlei Abhaengigkeit zu Genesis Chronicles.
 
 __version__ = "0.1.0"
 
+from gff.artifacts import (  # noqa: E402,F401
+    ArtifactContractError,
+    ArtifactEnvelope,
+    ArtifactKind,
+    ArtifactRef,
+    validate_artifact,
+)
 from gff.core import (  # noqa: E402,F401
     Franchise,
     FranchiseBlueprint,
@@ -18,15 +25,6 @@ from gff.core import (  # noqa: E402,F401
     PipelineStage,
 )
 from gff.dao import FranchiseFactory as DAOFranchiseFactory  # noqa: E402,F401
-from gff.lifecycle import LifecycleManager, LPhase  # noqa: E402,F401
-
-from gff.artifacts import (  # noqa: E402,F401
-    ArtifactContractError,
-    ArtifactEnvelope,
-    ArtifactKind,
-    ArtifactRef,
-    validate_artifact,
-)
 from gff.game_factory import (  # noqa: E402,F401
     GAME_FACTORY_GRAPH,
     GameFactoryGraphError,
@@ -35,6 +33,7 @@ from gff.game_factory import (  # noqa: E402,F401
     topological_order,
     validate_game_factory_graph,
 )
+from gff.lifecycle import LifecycleManager, LPhase  # noqa: E402,F401
 from gff.workflows import (  # noqa: E402,F401
     DEFAULT_WORKFLOWS,
     GAME_SUBSYSTEMS,
