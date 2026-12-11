@@ -22,10 +22,13 @@ gff/
                      Milestones, Health/KPI
   spec_loader.py     Deskriptor-Parser für .atc-Specs (KEIN ATCLang-
                      Compiler — der lebt in atclang, L0)
+  workflows.py       Provider-neutrale Workflow-Registry (17 Factory-Profile)
+  artifacts.py       Typisierte Artefakt-/Provenance-Verträge
+  game_factory.py    Fail-closed Produktionsgraph mit Topologieprüfung
 tools/
   validate_specs.py  CI-Spec-Gate: 23 Factories vollständig, AD-Mapping,
                      Copyright-Header, Plattform-Trennung
-tests/               33 pytest-Tests (alle Module + Gate)
+tests/               Regressionstests für Core, DAO, Lifecycle, Specs, Workflows, Artefakte und Graph
 ```
 
 ## Factories (23 + 2 Cores)
@@ -39,13 +42,13 @@ tests/               33 pytest-Tests (alle Module + Gate)
 ```bash
 pip install -e ".[dev]"
 python tools/validate_specs.py   # Spec-Gate
-pytest -q                        # 33 Tests
+pytest -q                        # Regression Suite
 ruff check gff tests tools
 ```
 
 ## Status: EXPERIMENTAL (R1)
 
-> **Evidence freshness notice (2026-10-09):** the `33 pytest tests` count below is a repository-declared test inventory, not a statement that the current default-branch SHA passed those tests. The latest-commit query during the documentation refresh returned no PR-triggered workflow runs for the inspected SHA; this does not prove that no CI exists. Use the current Actions run/job/step/log evidence before claiming test verification.
+> **Evidence rule:** CI verification is commit-specific. Use the current Actions run/job/step/log evidence for the exact proposed SHA; a passing run on another commit is not evidence for this revision.
 
 - Kanonische Specs: **unverändert** aus dem Archiv übernommen (Copyright-Header original)
 - Referenz-Implementierung: Core/DAO/Lifecycle mit Tests — **implementiert, nicht auditiert**
