@@ -163,5 +163,24 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "requestedEffects": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "requestedEffects"
+        ]
+      },
+      "then": {
+        "required": [
+          "authorizationRef"
+        ]
+      }
+    }
+  ]
 }
