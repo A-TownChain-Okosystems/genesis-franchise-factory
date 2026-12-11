@@ -3,11 +3,11 @@ import pytest
 from gff.workflows import (
     DEFAULT_WORKFLOWS,
     FactoryId,
+    WorkflowDefinition,
     WorkflowEngine,
     WorkflowError,
     WorkflowRegistry,
     WorkflowStage,
-    WorkflowDefinition,
 )
 
 
