@@ -1,8 +1,8 @@
 import pytest
 
-from gff.clock import DeterministicClock
-
 from gff.dao import FranchiseStatus, FranchiseVault, RoyaltyTier
+
+from gff.clock import DeterministicClock
 
 
 def test_vault_deposit_withdraw():
