@@ -7,7 +7,7 @@ monotonic logical clock by default so IDs, events, and tests are reproducible.
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 Clock = Callable[[], float]
 
@@ -18,6 +18,7 @@ class DeterministicClock:
 
     start: float = 0.0
     step: float = 1.0
+    _next: float = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.step <= 0:
