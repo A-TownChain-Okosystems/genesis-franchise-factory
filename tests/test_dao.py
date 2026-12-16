@@ -1,5 +1,6 @@
 import pytest
 
+from gff.clock import DeterministicClock
 from gff.dao import FranchiseStatus, FranchiseVault, RoyaltyTier
 
 
@@ -77,3 +78,14 @@ def test_stats():
     ff.create("B", "o", "d", "B")
     s = ff.stats()
     assert s["total"] == 2 and s["active"] == 2 and s["total_vault"] == 0.0
+
+
+def test_dao_and_vault_use_injected_logical_clock():
+    from gff.dao import FranchiseFactory
+
+    factory = FranchiseFactory(clock=DeterministicClock(start=30.0))
+    franchise = factory.create("Clocked", "owner", "description", "CLK")
+    assert franchise.created == 30.0
+
+    franchise.vault.deposit(10.0, "alice")
+    assert franchise.vault.transactions[-1]["ts"] == 31.0

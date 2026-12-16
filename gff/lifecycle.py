@@ -8,9 +8,10 @@ lifecycle_manager_ad43.atc deklariert 12 Enum-Eintraege — die Spec gewinnt.
 from __future__ import annotations
 
 import hashlib
-import time
 from dataclasses import dataclass, field
 from enum import Enum
+
+from gff.clock import Clock, DeterministicClock
 
 
 class LPhase(Enum):
@@ -115,19 +116,19 @@ def _init_templates() -> dict[LPhase, PhaseTemplate]:
 class LifecycleManager:
     """LifecycleMgr aus AD-43: Registry, Phasen-Uebergange, Milestones, Health."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, clock: Clock | None = None) -> None:
+        self._clock = clock if clock is not None else DeterministicClock()
         self.franchises: dict[str, LFranchise] = {}
         self.templates: dict[LPhase, PhaseTemplate] = _init_templates()
         self.transitions: list[dict] = []
         self.milestones: dict[str, Milestone] = {}
-        self._now: float = time.time()
 
     def register(
         self, name: str, budget: float = 0.0, target: float = 0.0, *, now: float | None = None
     ) -> str:
         if not name:
             raise ValueError("register: name leer")
-        ts = self._now if now is None else now
+        ts = self._clock() if now is None else now
         fid = hashlib.sha256(f"{name}|{ts}".encode()).hexdigest()[:16]
         self.franchises[fid] = LFranchise(
             id=fid,
@@ -162,7 +163,7 @@ class LifecycleManager:
             raise KeyError(f"Franchise {fid} nicht gefunden")
         if not self._validate_transition(fr.phase, new_phase):
             raise ValueError(f"Ungueltiger Uebergang {fr.phase.value} -> {new_phase.value}")
-        ts = self._now if now is None else now
+        ts = self._clock() if now is None else now
         old = fr.phase
         if fr.history:
             fr.history[-1]["exited"] = ts
@@ -190,7 +191,7 @@ class LifecycleManager:
         fr = self.franchises.get(fid)
         if fr is None:
             raise KeyError(f"Franchise {fid} nicht gefunden")
-        mid = hashlib.sha256(f"{name}|{self._now}".encode()).hexdigest()[:16]
+        mid = hashlib.sha256(f"{name}|{self._clock()}".encode()).hexdigest()[:16]
         self.milestones[mid] = Milestone(
             id=mid, fid=fid, name=name, phase=phase, target=target, criteria=list(criteria)
         )

@@ -8,11 +8,11 @@ ohne Executor laeuft die Pipeline im ehrlichen DRY-RUN (kein Fake-Output).
 from __future__ import annotations
 
 import hashlib
-import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from enum import Enum
 
+from gff.clock import Clock, DeterministicClock
 from gff.spec_loader import FactorySpec, load_specs
 
 
@@ -111,7 +111,14 @@ def default_pipeline() -> list[PipelineStage]:
 class GFFCore:
     """GFFCore aus gff_core_ad20.atc: Registry + Pipeline + Events."""
 
-    def __init__(self, spec_dir=None, version: str = "1.0.0"):
+    def __init__(
+        self,
+        spec_dir=None,
+        version: str = "1.0.0",
+        *,
+        clock: Clock | None = None,
+    ):
+        self._clock = clock if clock is not None else DeterministicClock()
         self.version = version
         self.initialized = True
         self.franchises: dict[str, Franchise] = {}
@@ -125,11 +132,11 @@ class GFFCore:
         self._emit("GFFInitialized", version=version)
 
     def _emit(self, event: str, **data) -> None:
-        self.events.append({"event": event, "ts": time.time(), **data})
+        self.events.append({"event": event, "ts": self._clock(), **data})
 
     def create_franchise(self, blueprint: FranchiseBlueprint, *, now: float | None = None) -> str:
         """create_franchise aus AD-20: fid = sha256(name, timestamp)."""
-        ts = time.time() if now is None else now
+        ts = self._clock() if now is None else now
         fid = hashlib.sha256(f"{blueprint.name}|{ts}".encode()).hexdigest()[:16]
         if not blueprint.name:
             raise ValueError("blueprint.name darf nicht leer sein")

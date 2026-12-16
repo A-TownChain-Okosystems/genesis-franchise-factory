@@ -1,5 +1,6 @@
 import pytest
 
+from gff.clock import DeterministicClock
 from gff.lifecycle import LifecycleManager, LPhase, MStatus
 
 
@@ -87,3 +88,19 @@ def test_templates_complete():
     lm = LifecycleManager()
     assert set(lm.templates) == set(LPhase)
     assert lm.templates[LPhase.PRODUCTION].duration_days == 365
+
+
+def test_lifecycle_uses_injected_logical_clock():
+    manager = LifecycleManager(clock=DeterministicClock(start=20.0))
+    fid = manager.register("Clocked")
+    assert manager.franchises[fid].start == 20.0
+
+    manager.transition(fid, LPhase.CONCEPT, by="owner")
+    assert manager.franchises[fid].history[-1]["entered"] == 21.0
+
+    first = manager.add_milestone(fid, "M1", LPhase.CONCEPT, 1, [])
+    second_manager = LifecycleManager(clock=DeterministicClock(start=20.0))
+    second_fid = second_manager.register("Clocked")
+    second_manager.transition(second_fid, LPhase.CONCEPT, by="owner")
+    second = second_manager.add_milestone(second_fid, "M1", LPhase.CONCEPT, 1, [])
+    assert first == second
