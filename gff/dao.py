@@ -8,9 +8,10 @@ Quelle: docs/archive/monorepo-full/src/modules/atc-franchise (Org-Adoption 13.09
 from __future__ import annotations
 
 import hashlib
-import time
 from dataclasses import dataclass, field
 from enum import Enum
+
+from gff.clock import Clock, DeterministicClock
 
 
 class FranchiseStatus(Enum):
@@ -39,6 +40,7 @@ class FranchiseVault:
     total_in: float = 0.0
     total_out: float = 0.0
     transactions: list[dict] = field(default_factory=list)
+    clock: Clock = field(default_factory=DeterministicClock, repr=False, compare=False)
 
     def deposit(self, amount: float, from_addr: str, note: str = "") -> None:
         if amount < 0:
@@ -51,7 +53,7 @@ class FranchiseVault:
                 "amount": amount,
                 "from": from_addr,
                 "note": note,
-                "ts": time.time(),
+                "ts": self.clock(),
             }
         )
 
@@ -61,7 +63,7 @@ class FranchiseVault:
         self.balance -= amount
         self.total_out += amount
         self.transactions.append(
-            {"type": "withdraw", "amount": amount, "to": to_addr, "note": note, "ts": time.time()}
+            {"type": "withdraw", "amount": amount, "to": to_addr, "note": note, "ts": self.clock()}
         )
         return True
 
@@ -78,7 +80,7 @@ class Franchise:
     token_supply: float
     royalty_tier: RoyaltyTier = RoyaltyTier.BRONZE
     status: FranchiseStatus = FranchiseStatus.PROPOSAL
-    created: float = field(default_factory=time.time)
+    created: float = 0.0
     members: dict[str, float] = field(default_factory=dict)
     vault: FranchiseVault = field(default_factory=FranchiseVault)
     proposals: list[dict] = field(default_factory=list)
@@ -112,7 +114,8 @@ class Franchise:
 class FranchiseFactory:
     """Haupt-Contract der Franchise Factory (ATC-9900): erstellt und verwaltet Franchise-DAOs."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, clock: Clock | None = None) -> None:
+        self._clock = clock if clock is not None else DeterministicClock()
         self._franchises: dict[str, Franchise] = {}
         self._owner_index: dict[str, list[str]] = {}
 
@@ -125,7 +128,7 @@ class FranchiseFactory:
         token_supply: float = 1_000_000,
         royalty_tier: RoyaltyTier = RoyaltyTier.BRONZE,
     ) -> Franchise:
-        fid = hashlib.sha256(f"{name}{owner}{time.time()}".encode()).hexdigest()[:16]
+        fid = hashlib.sha256(f"{name}{owner}{self.clock()}".encode()).hexdigest()[:16]
         f = Franchise(
             id=fid,
             name=name,
@@ -135,6 +138,8 @@ class FranchiseFactory:
             token_supply=token_supply,
             royalty_tier=royalty_tier,
             status=FranchiseStatus.ACTIVE,
+            created=ts,
+            vault=FranchiseVault(clock=self._clock),
         )
         f.add_member(owner, token_supply * 0.2)  # 20 % fuer Owner (ATC-9900)
         self._franchises[fid] = f
