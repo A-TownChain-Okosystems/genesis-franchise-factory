@@ -127,8 +127,11 @@ class FranchiseFactory:
         token_symbol: str,
         token_supply: float = 1_000_000,
         royalty_tier: RoyaltyTier = RoyaltyTier.BRONZE,
+        *,
+        now: float | None = None,
     ) -> Franchise:
-        fid = hashlib.sha256(f"{name}{owner}{self.clock()}".encode()).hexdigest()[:16]
+        ts = self._clock() if now is None else now
+        fid = hashlib.sha256(f"{name}{owner}{ts}".encode()).hexdigest()[:16]
         f = Franchise(
             id=fid,
             name=name,
