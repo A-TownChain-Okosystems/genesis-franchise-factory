@@ -123,7 +123,6 @@ class LifecycleManager:
         self.transitions: list[dict] = []
         self.milestones: dict[str, Milestone] = {}
 
-
     def register(
         self, name: str, budget: float = 0.0, target: float = 0.0, *, now: float | None = None
     ) -> str:

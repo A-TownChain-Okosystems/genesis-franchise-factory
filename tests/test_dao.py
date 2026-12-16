@@ -79,6 +79,7 @@ def test_stats():
     s = ff.stats()
     assert s["total"] == 2 and s["active"] == 2 and s["total_vault"] == 0.0
 
+
 def test_dao_and_vault_use_injected_logical_clock():
     from gff.dao import FranchiseFactory
 

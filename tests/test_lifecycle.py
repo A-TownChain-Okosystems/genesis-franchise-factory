@@ -89,6 +89,7 @@ def test_templates_complete():
     assert set(lm.templates) == set(LPhase)
     assert lm.templates[LPhase.PRODUCTION].duration_days == 365
 
+
 def test_lifecycle_uses_injected_logical_clock():
     manager = LifecycleManager(clock=DeterministicClock(start=20.0))
     fid = manager.register("Clocked")
