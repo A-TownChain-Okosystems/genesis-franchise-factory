@@ -94,8 +94,6 @@ def test_reset_pipeline(core):
     core.reset_pipeline()
     assert all(s.status == PipelineStatus.PENDING for s in core.pipeline)
 
-
-
 def test_core_uses_injected_logical_clock():
     clock = DeterministicClock(start=10.0, step=0.5)
     core = GFFCore(clock=clock)
