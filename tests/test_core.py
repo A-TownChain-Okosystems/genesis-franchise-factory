@@ -1,5 +1,7 @@
 import pytest
 
+from gff.clock import DeterministicClock
+
 from gff.core import FranchiseBlueprint, FranchiseStatus, GFFCore, PipelineStatus, StageResult
 
 
@@ -91,3 +93,14 @@ def test_reset_pipeline(core):
     core.run_pipeline(fid)
     core.reset_pipeline()
     assert all(s.status == PipelineStatus.PENDING for s in core.pipeline)
+
+
+
+def test_core_uses_injected_logical_clock():
+    clock = DeterministicClock(start=10.0, step=0.5)
+    core = GFFCore(clock=clock)
+    assert core.events[0]["ts"] == 10.0
+
+    fid = core.create_franchise(FranchiseBlueprint(name="Clocked", genre="RPG"))
+    assert core.franchises[fid].created_at == 10.5
+    assert core.events[-1]["ts"] == 11.0
