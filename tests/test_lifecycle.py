@@ -3,8 +3,6 @@ import pytest
 from gff.clock import DeterministicClock
 from gff.lifecycle import LifecycleManager, LPhase, MStatus
 
-from gff.clock import DeterministicClock
-
 
 def test_register_starts_in_idea():
     lm = LifecycleManager()
