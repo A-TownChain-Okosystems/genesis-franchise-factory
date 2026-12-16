@@ -1,8 +1,8 @@
 import pytest
 
-from gff.clock import DeterministicClock
-
 from gff.core import FranchiseBlueprint, FranchiseStatus, GFFCore, PipelineStatus, StageResult
+
+from gff.clock import DeterministicClock
 
 
 @pytest.fixture()
